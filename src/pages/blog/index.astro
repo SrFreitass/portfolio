@@ -1,11 +1,13 @@
 ---
 import { Icon } from "astro-icon/components";
+import SiteHeader from "../../components/SiteHeader.astro";
 import Layout from "../../layouts/Layout.astro";
 const allPosts = await Astro.glob('./posts/*.md');
 ---
 
 <Layout title="Blog - Freitasdev" noindex>
-    <main class="animation-show">
+    <SiteHeader />
+    <main>
         <h2>Meu Blog</h2>
         <p>Minhas postagens relacionadas a software, tecnologia, computação...</p>
         {

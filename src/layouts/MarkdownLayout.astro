@@ -1,10 +1,12 @@
 ---
 import { Icon } from "astro-icon/components";
+import SiteHeader from "../components/SiteHeader.astro";
 import Layout from "./Layout.astro";
 
 ---
 
 <Layout title="Blog - Freitasdev" noindex>
+    <SiteHeader />
     <main>
         <p id="back" onclick="navigation.navigate('/blog')"><Icon name="mdi:arrow-left"/> Voltar</p>
         <slot/>

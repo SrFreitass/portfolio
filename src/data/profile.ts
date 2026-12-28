@@ -9,7 +9,7 @@ export const experience = [
         company: 'Squadra Digital',
         url: 'https://squadra.com.br',
         period: 'dez. 2025 – atual',
-        description: 'Alocado em diferentes clientes da Squadra, desenvolvo interfaces escaláveis em React e participo das rotinas ágeis dos times.',
+        description: 'Interfaces em React para diferentes clientes, dentro das rotinas ágeis dos times.',
         stack: ['React'],
     },
     {
@@ -39,6 +39,12 @@ export const experience = [
 ];
 
 export const projects = [
+    {
+        name: 'Black Friday Scaling',
+        url: 'https://github.com/SrFreitass/black-friday-scaling',
+        description: 'Teste de carga de uma loja com pico de 2.826 req/s. Com 4 réplicas, a vazão foi de 919 para 2.648 req/s.',
+        stack: ['Fastify', 'Nginx', 'Prometheus', 'k6'],
+    },
     {
         name: 'Mecânico Premiado',
         url: 'https://mecanicopremiado.originallparts.com.br',

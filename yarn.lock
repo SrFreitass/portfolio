@@ -617,11 +617,6 @@
   resolved "https://registry.yarnpkg.com/@fontsource-variable/geist/-/geist-6.0.1.tgz#4b014de543cb6aebca439d8062ab3695e27f577d"
   integrity sha512-4/ativG71vj54y7bqfHT6PvSzTmKAIQSg8h9ESi0PeSIdCzwrlrcGW/H9P3yE9UkJ3V1ef6U5XSqrZyKzYzgYw==
 
-"@fontsource-variable/space-grotesk@^6.0.1":
-  version "6.0.1"
-  resolved "https://registry.yarnpkg.com/@fontsource-variable/space-grotesk/-/space-grotesk-6.0.1.tgz#e3c823f54a44377df265197f4da7c611effb9cab"
-  integrity sha512-Ao3YgLXRRPgzwOa57VNGdGcLIoc/bIf8AGRt70Tz3+YoWTKUZAY1540aO3QkX5L5Yj345ze+1vh4AkQS8LimxA==
-
 "@iconify-json/carbon@^1.2.20":
   version "1.2.20"
   resolved "https://registry.yarnpkg.com/@iconify-json/carbon/-/carbon-1.2.20.tgz#27b77f52b8691a079f5da5850ebea66da7915a0a"

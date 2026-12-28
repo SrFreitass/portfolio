@@ -1,8 +1,6 @@
 ---
 import '@fontsource-variable/geist';
-import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
-import SiteHeader from '../components/SiteHeader.astro';
 
 interface Props {
 	title: string;
@@ -26,7 +24,7 @@ const image = new URL('/og.png', Astro.site);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#0a0618" />
+		<meta name="theme-color" content="#0b0a10" />
 		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="canonical" href={canonical} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -39,17 +37,6 @@ const image = new URL('/og.png', Astro.site);
 		<meta name="twitter:card" content="summary_large_image" />
 	</head>
 	<body>
-		<SiteHeader />
 		<slot />
-		<footer>
-			<p>Feito com ❤️ por freitasdev</p>
-		</footer>
 	</body>
 </html>
-
-<style>
-	footer {
-		padding: 2rem 0 3rem;
-		font-size: 0.9375rem;
-	}
-</style>
