@@ -2,10 +2,9 @@
 import { Icon } from "astro-icon/components";
 import Layout from "../../layouts/Layout.astro";
 const allPosts = await Astro.glob('./posts/*.md');
-console.log(allPosts.forEach(post => console.log(post.url, post.frontmatter.title)));
 ---
 
-<Layout title="Blog - Freitasdev">
+<Layout title="Blog - Freitasdev" noindex>
     <main class="animation-show">
         <h2>Meu Blog</h2>
         <p>Minhas postagens relacionadas a software, tecnologia, computação...</p>

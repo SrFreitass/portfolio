@@ -1,0 +1,58 @@
+<header>
+    <a class="logo" href="/" aria-label="freitas, página inicial">freitas <span aria-hidden="true">λ</span></a>
+    <nav aria-label="Principal">
+        <a href="/#experiencia">Experiência</a>
+        <a href="/#projetos">Projetos</a>
+        <a href="/#contato">Contato</a>
+    </nav>
+</header>
+
+<style>
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.5rem 0;
+    }
+
+    a {
+        display: inline-block;
+        padding: 0.5rem 0;
+        text-decoration: none;
+    }
+
+    .logo {
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .logo span {
+        color: var(--accent);
+    }
+
+    nav {
+        display: flex;
+        gap: 1.75rem;
+        font-size: 1rem;
+    }
+
+    @media (max-width: 480px) {
+        header {
+            flex-wrap: wrap;
+            gap: 0 1rem;
+        }
+
+        nav {
+            gap: 1rem;
+            font-size: 0.9375rem;
+        }
+
+        .logo {
+            font-size: 1.125rem;
+        }
+    }
+</style>

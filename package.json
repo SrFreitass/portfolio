@@ -14,6 +14,8 @@
     "@astrojs/check": "^0.9.8",
     "@astrojs/react": "^4.4.2",
     "@astrojs/tailwind": "^5.1.5",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
     "@iconify-json/carbon": "^1.2.20",
     "@iconify-json/mdi": "^1.2.3",
     "@types/react": "^19.2.14",

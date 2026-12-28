@@ -1,2 +1,87 @@
 @tailwind components;
 @tailwind utilities;
+
+:root {
+	--bg: #0a0618;
+	--surface: #130d28;
+	--white: #f4f1ff;
+	--color-secondary: #b3abcf;
+	--accent: #b57bff;
+	--line: rgba(181, 123, 255, 0.2);
+	--border-main: 1px solid var(--line);
+	--font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+	--font-body: 'Geist Variable', system-ui, sans-serif;
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	background: var(--bg);
+	scroll-behavior: smooth;
+	scroll-padding-top: 1.5rem;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 0 1.5rem;
+	color: var(--color-secondary);
+	font-family: var(--font-body);
+	font-size: 1.0625rem;
+	line-height: 1.6;
+}
+
+h1, h2, h3 {
+	color: var(--white);
+	font-family: var(--font-display);
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+ul {
+	list-style: none;
+}
+
+a {
+	color: var(--white);
+	text-decoration-color: var(--accent);
+	text-underline-offset: 0.25em;
+	text-decoration-thickness: 1px;
+}
+
+a:hover {
+	color: var(--accent);
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+img, svg {
+	display: block;
+}
+
+::selection {
+	background: #7c3aed;
+	color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
