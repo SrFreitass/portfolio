@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.jpg';
+import DrawIcon from '../components/DrawIcon.astro';
 import { education, experience, links, projects, stack } from '../data/profile';
 import Layout from '../layouts/Layout.astro';
 ---
@@ -19,11 +20,11 @@ import Layout from '../layouts/Layout.astro';
                 <a href="https://orionxs.com.br">OrionXS</a>. Desenvolvo desde 2023, com foco em engenharia e arquitetura de
                 software.
             </p>
-            <p class="contact" id="contato"><a href={links.linkedin}>LinkedIn</a> <a href={links.github}>GitHub</a></p>
+            <p class="contact" id="contato"><a href={links.linkedin}><DrawIcon name="linkedin" />LinkedIn</a> <a href={links.github}><DrawIcon name="github" />GitHub</a></p>
         </section>
 
         <section id="experiencia" aria-labelledby="experiencia-title">
-            <h2 id="experiencia-title">Experiência</h2>
+            <h2 id="experiencia-title"><DrawIcon name="briefcase" />Experiência</h2>
             <ul>
                 {experience.map((job) => (
                     <li>
@@ -39,7 +40,7 @@ import Layout from '../layouts/Layout.astro';
         </section>
 
         <section id="projetos" aria-labelledby="projetos-title">
-            <h2 id="projetos-title">Projetos</h2>
+            <h2 id="projetos-title"><DrawIcon name="rocket" />Projetos</h2>
             <ul>
                 {projects.map((project) => (
                     <li>
@@ -52,7 +53,7 @@ import Layout from '../layouts/Layout.astro';
         </section>
 
         <section id="stack" aria-labelledby="stack-title">
-            <h2 id="stack-title">Stack</h2>
+            <h2 id="stack-title"><DrawIcon name="layers" />Stack</h2>
             <dl>
                 {stack.map((group) => (
                     <div><dt>{group.area}</dt><dd>{group.items.join(', ')}</dd></div>
@@ -61,7 +62,7 @@ import Layout from '../layouts/Layout.astro';
         </section>
 
         <section id="educacao" aria-labelledby="educacao-title">
-            <h2 id="educacao-title">Educação</h2>
+            <h2 id="educacao-title"><DrawIcon name="education" />Educação</h2>
             <ul>
                 {education.map((item) => (
                     <li>
@@ -108,6 +109,12 @@ import Layout from '../layouts/Layout.astro';
 
     .about {
         font-size: 1.125rem;
+    }
+
+    h2, .contact a {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
     }
 
     h2 {
