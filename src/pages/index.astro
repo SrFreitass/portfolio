@@ -1,403 +1,204 @@
 ---
-import { Image } from 'astro:assets';
-import avatar from '../assets/avatar.jpg';
-import orion from '../assets/orion.png';
-import Section from '../components/Section.astro';
-import { education, experience, links, projects, stack } from '../data/profile';
+import Constellation from '../components/Constellation.astro';
+import Hero from '../components/Hero.astro';
+import Journey from '../components/Journey.astro';
+import LoadTest from '../components/LoadTest.astro';
+import { education, links, projects, stack } from '../data/profile';
 import Layout from '../layouts/Layout.astro';
-
-const loadTest = [
-    { setup: '1 réplica', throughput: '919 req/s', slo: '0%', p95: '1,55 s' },
-    { setup: '4 réplicas, round-robin', throughput: '2.494 req/s', slo: '75%', p95: '2,03 s' },
-    { setup: '4 réplicas, least_conn', throughput: '2.648 req/s', slo: '83%', p95: '0,50 s' },
-];
 ---
 
 <Layout title="Guilherme Freitas, desenvolvedor de software">
     <main>
-        <div class="hero">
-            <div class="intro">
-                <h1>Guilherme<br />Freitas<span aria-hidden="true">.</span></h1>
-                <p class="lead">
-                    Desenvolvedor front-end na <a href="https://squadra.com.br">Squadra Digital</a> e cofundador da
-                    <a href="https://orionxs.com.br">OrionXS</a>. Desenvolvo software desde 2023, com foco em
-                    engenharia e arquitetura.
-                </p>
-                <p class="place">Campo Grande, MS. Cursando Ciência da Computação na UCDB.</p>
-                <div class="actions">
-                    <a class="button" href={links.linkedin}>Falar no LinkedIn</a>
-                    <a href={links.github}>Ver GitHub</a>
-                </div>
-            </div>
-            <Image class="avatar" src={avatar} alt="Rosto de Guilherme sorrindo, com um foguete roxo em órbita" width={460} height={460} loading="eager" fetchpriority="high" />
-        </div>
+        <Hero />
+        <Journey />
 
-        <Section id="experiencia" title="Experiência">
-            <ol class="jobs">
-                {experience.map((job) => (
-                    <li>
-                        <div class="job-head">
-                            <h3>{job.role}</h3>
-                            <span class="period">{job.period}</span>
-                        </div>
-                        <a class="company" href={job.url}>{job.company}</a>
-                        <p>{job.description}</p>
-                        {job.stack.length > 0 && <p class="tech">{job.stack.join(', ')}</p>}
-                        {job.company === 'OrionXS' && <Image class="orion" src={orion} alt="Logo da Orion" width={200} densities={[1, 2]} />}
-                    </li>
-                ))}
-            </ol>
-        </Section>
-
-        <Section id="projetos" title="Projetos">
+        <section id="projetos" aria-labelledby="projetos-title">
+            <h2 id="projetos-title">Projetos</h2>
             <article class="featured">
-                <h3><a href="https://github.com/SrFreitass/black-friday-scaling">Black Friday Scaling</a></h3>
-                <p>
-                    O que acontece com uma loja quando o tráfego salta para três vezes a capacidade dela? Simulei um pico de
-                    2.826 requisições por segundo e medi a diferença entre ter uma réplica, ter quatro e trocar o
-                    balanceamento.
-                </p>
-                <div class="results">
-                    <table>
-                        <caption>Mediana de três execuções no pico. A meta era responder em até 500 ms.</caption>
-                        <thead>
-                            <tr><th scope="col">Cenário</th><th scope="col">Vazão</th><th scope="col">Dentro da meta</th><th scope="col">p95 da navegação</th></tr>
-                        </thead>
-                        <tbody>
-                            {loadTest.map((row) => (
-                                <tr><th scope="row">{row.setup}</th><td data-label="Vazão">{row.throughput}</td><td data-label="Na meta">{row.slo}</td><td data-label="p95">{row.p95}</td></tr>
-                            ))}
-                        </tbody>
-                    </table>
+                <div class="story">
+                    <h3><a href="https://github.com/SrFreitass/black-friday-scaling">Black Friday Scaling</a></h3>
+                    <div>
+                        <p>
+                            O que acontece com uma loja quando o tráfego salta para três vezes a capacidade dela? Simulei um pico
+                            de 2.826 requisições por segundo e medi três cenários.
+                        </p>
+                        <p>
+                            Com quatro réplicas, a vazão quase triplicou, mas não deu conta de tudo. A conclusão: o balanceador não
+                            cria capacidade, só decide quem espera.
+                        </p>
+                        <p class="tech">Bun, Fastify, PostgreSQL, Nginx, Prometheus, k6, Docker</p>
+                    </div>
                 </div>
-                <p>
-                    Quadruplicar as réplicas quase triplicou a vazão, mas não deu conta de tudo. A conclusão do estudo: o
-                    balanceador não cria capacidade, só decide quem espera. Trabalho da disciplina de Redes de Computadores.
-                </p>
-                <p class="tech">Bun, Fastify, PostgreSQL, Nginx, Prometheus, k6, Docker</p>
+                <LoadTest />
+                <p class="credit">Trabalho da disciplina de Redes de Computadores.</p>
             </article>
             <ul class="projects">
                 {projects.map((project) => (
                     <li>
                         <h3><a href={project.url}>{project.name}</a></h3>
-                        <div>
-                            <p>{project.description}</p>
-                            <p class="tech">{project.stack.join(', ')}</p>
-                        </div>
+                        <p>{project.description}</p>
+                        <p class="tech">{project.stack.join(', ')}</p>
                     </li>
                 ))}
             </ul>
-        </Section>
+        </section>
 
-        <Section id="stack" title="Stack">
-            <dl class="rows">
-                {stack.map((group) => (
-                    <div><dt>{group.area}</dt><dd>{group.items.join(', ')}</dd></div>
-                ))}
-            </dl>
-        </Section>
+        <div class="background">
+            <section id="stack" aria-labelledby="stack-title">
+                <h2 id="stack-title">Stack</h2>
+                <dl>
+                    {stack.map((group) => (
+                        <div><dt>{group.area}</dt><dd>{group.items.join(', ')}</dd></div>
+                    ))}
+                </dl>
+            </section>
+            <section id="educacao" aria-labelledby="educacao-title">
+                <h2 id="educacao-title">Educação</h2>
+                <ul>
+                    {education.map((item) => (
+                        <li>
+                            <p>{item.period}</p>
+                            <h3>{item.course}</h3>
+                            <a href={item.url}>{item.school}</a>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        </div>
 
-        <Section id="educacao" title="Educação">
-            <ul class="education">
-                {education.map((item) => (
-                    <li>
-                        <div class="job-head"><h3>{item.course}</h3><span class="period">{item.period}</span></div>
-                        <a class="company" href={item.url}>{item.school}</a>
-                    </li>
-                ))}
-            </ul>
-        </Section>
-
-        <Section id="contato" title="Contato">
-            <p class="closing">Tem uma vaga ou um projeto em mente? Me chama no LinkedIn.</p>
-            <div class="actions">
-                <a class="button" href={links.linkedin}>Falar no LinkedIn</a>
-                <a href={links.github}>Ver GitHub</a>
+        <section id="contato" aria-labelledby="contato-title">
+            <div>
+                <h2 id="contato-title">Tem uma vaga ou um projeto em mente?</h2>
+                <p>Me chama no LinkedIn. Estou em Campo Grande, MS.</p>
+                <div class="actions">
+                    <a class="button" href={links.linkedin}>Falar no LinkedIn</a>
+                    <a href={links.github}>Ver GitHub</a>
+                </div>
             </div>
-        </Section>
+            <Constellation />
+        </section>
     </main>
 </Layout>
 
 <style>
-    .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
-        align-items: center;
-        gap: 2rem;
-        padding: 3rem 0 5rem;
-    }
-
-    h1 {
-        margin-left: -0.04em;
-        font-size: clamp(3.5rem, 10.5vw, 7.25rem);
-        line-height: 0.9;
-        letter-spacing: -0.04em;
-    }
-
-    h1 span {
-        color: var(--accent);
-    }
-
-    .lead {
-        max-width: 34rem;
-        margin-top: 2rem;
-        font-size: 1.25rem;
-        line-height: 1.5;
-    }
-
-    .place {
-        margin-top: 0.75rem;
-    }
-
-    .avatar {
-        width: 100%;
-        height: auto;
-        -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent);
-        mask-image: radial-gradient(closest-side, #000 86%, transparent);
-    }
-
-    .actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.75rem 1.75rem;
-        margin-top: 2rem;
-    }
-
-    .button {
-        padding: 0.75rem 1.375rem;
-        border-radius: 999px;
-        background: #7c3aed;
-        color: #fff;
-        font-weight: 600;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: background 0.15s;
-    }
-
-    .button:hover {
-        background: #6d28d9;
-        color: #fff;
-    }
-
-    h3 {
-        font-size: 1.3125rem;
-    }
-
-    .jobs {
-        display: grid;
-        gap: 2.5rem;
-        list-style: none;
-    }
-
-    .job-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0.125rem 1.5rem;
-    }
-
-    .period {
-        font-size: 1rem;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .company {
-        display: inline-block;
-        margin: 0.25rem 0 0.5rem;
-    }
-
-    .jobs p, .featured p, .projects p {
-        max-width: 40rem;
-    }
-
-    .tech {
-        margin-top: 0.375rem;
-        color: var(--accent);
-        font-size: 1rem;
-    }
-
-    .orion {
-        width: 8.5rem;
-        height: auto;
-        margin-top: 1rem;
-    }
-
     .featured {
-        padding: 2rem;
-        border-radius: 1rem;
+        padding: 3rem;
+        border-radius: 1.5rem;
         background: var(--surface);
     }
 
-    .featured h3 {
-        margin-bottom: 0.75rem;
-        font-size: 1.75rem;
+    .story {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: 1.5rem 3rem;
+        padding-bottom: 2.5rem;
     }
 
-    .results {
-        margin: 1.5rem 0;
-        overflow-x: auto;
+    .story h3 {
+        font-size: clamp(2.25rem, 5vw, 3.75rem);
+        line-height: 1;
     }
 
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 1rem;
-        font-variant-numeric: tabular-nums;
-    }
-
-    caption {
-        padding-bottom: 0.75rem;
-        text-align: left;
-    }
-
-    th, td {
-        padding: 0.625rem 1rem 0.625rem 0;
-        border-top: var(--border-main);
-        text-align: left;
-    }
-
-    thead th {
-        font-weight: 500;
-    }
-
-    tbody th {
-        color: var(--white);
-        font-weight: 500;
-    }
-
-    td {
-        color: var(--white);
-        white-space: nowrap;
-    }
-
-    .projects {
+    .story p + p {
         margin-top: 1rem;
     }
 
-    .projects li {
+    .credit {
+        padding-top: 1.5rem;
+    }
+
+    h3 a {
+        text-decoration-thickness: 2px;
+    }
+
+    .projects {
         display: grid;
-        grid-template-columns: 13rem minmax(0, 1fr);
-        gap: 0.5rem 2rem;
-        padding: 1.75rem 0;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3rem;
+        padding-top: 4rem;
     }
 
-    .projects li + li {
-        border-top: var(--border-main);
+    .projects h3 {
+        margin-bottom: 0.75rem;
+        font-size: 1.5rem;
     }
 
-    .projects li:last-child {
-        padding-bottom: 0;
-    }
-
-    .rows div {
+    .background {
         display: grid;
-        grid-template-columns: 9rem minmax(0, 1fr);
-        gap: 0 2rem;
-        padding: 0.5rem 0;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 0 5rem;
     }
 
-    .rows div:first-child {
-        padding-top: 0;
+    dl {
+        display: grid;
+        gap: 1.5rem;
     }
 
     dd {
         color: var(--white);
-    }
-
-    .education {
-        display: grid;
-        gap: 1.75rem;
-    }
-
-    .education .company {
-        margin-bottom: 0;
-    }
-
-    .closing {
-        max-width: 30rem;
-        color: var(--white);
         font-family: var(--font-display);
-        font-size: 1.625rem;
-        line-height: 1.3;
+        font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+        font-weight: 500;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+    }
+
+    #educacao ul {
+        display: grid;
+        gap: 2rem;
+    }
+
+    #educacao h3 {
+        margin: 0.125rem 0 0.375rem;
+        font-size: 1.375rem;
+    }
+
+    #contato {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: center;
+        gap: 3rem;
+        padding-block: 7rem 5rem;
+    }
+
+    #contato h2 {
+        margin-bottom: 1.5rem;
+        font-size: clamp(2.5rem, 6.4vw, 4.75rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
+    }
+
+    #contato p {
+        font-size: 1.25rem;
+    }
+
+    #contato :global(svg) {
+        justify-self: end;
     }
 
     @media (max-width: 800px) {
-        .hero {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 1.5rem;
-            padding: 1rem 0 3.5rem;
-        }
-
-        .avatar {
-            order: -1;
-            width: 11rem;
-            margin-left: -0.75rem;
-        }
-
-        .lead {
-            margin-top: 1.5rem;
-            font-size: 1.125rem;
-        }
-
-        .projects li {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
         .featured {
-            margin: 0 -0.5rem;
-            padding: 1.5rem 1.25rem;
+            margin: 0 -0.75rem;
+            padding: 1.75rem 1.25rem;
         }
-    }
 
-    @media (max-width: 520px) {
-        .rows div {
+        .story, .projects, .background, #contato {
             grid-template-columns: minmax(0, 1fr);
         }
 
-        thead {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip-path: inset(50%);
+        .projects {
+            gap: 2.5rem;
+            padding-top: 3rem;
         }
 
-        tbody tr {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr;
-            gap: 0.25rem 0.75rem;
-            padding: 0.75rem 0;
-            border-top: var(--border-main);
+        #contato {
+            padding-block: 4rem 3rem;
         }
 
-        tbody th {
-            grid-column: 1 / -1;
-        }
-
-        tbody th, td {
-            padding: 0;
-            border: 0;
-        }
-
-        td::before {
-            content: attr(data-label);
-            display: block;
-            color: var(--color-secondary);
-            font-size: 0.875rem;
-        }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        .avatar {
-            animation: float 7s ease-in-out infinite;
-        }
-    }
-
-    @keyframes float {
-        50% {
-            transform: translateY(-10px);
+        #contato :global(svg) {
+            width: 13rem;
+            justify-self: center;
         }
     }
 </style>

@@ -1,0 +1,77 @@
+---
+const stars = {
+    meissa: [150, 28, 4], betelgeuse: [78, 92, 8], bellatrix: [214, 104, 5], alnitak: [122, 232, 5],
+    alnilam: [146, 220, 5.5], mintaka: [170, 208, 5], saiph: [104, 372, 5], rigel: [232, 356, 8.5],
+} as const;
+const lines = [
+    ['meissa', 'betelgeuse'], ['meissa', 'bellatrix'], ['betelgeuse', 'alnitak'], ['bellatrix', 'mintaka'],
+    ['alnitak', 'alnilam'], ['alnilam', 'mintaka'], ['alnitak', 'saiph'], ['mintaka', 'rigel'], ['saiph', 'rigel'],
+] as const;
+---
+
+<svg class="constellation" viewBox="0 0 300 400" role="img" aria-label="Constelação de Órion">
+    {lines.map(([a, b], index) => (
+        <line x1={stars[a][0]} y1={stars[a][1]} x2={stars[b][0]} y2={stars[b][1]} pathLength="1" style={`--i:${index}`} />
+    ))}
+    {Object.entries(stars).map(([name, [x, y, r]], index) => (
+        <circle class={name} cx={x} cy={y} r={r} style={`--i:${index}`} />
+    ))}
+</svg>
+
+<script>
+    const svg = document.querySelector('.constellation')!;
+    svg.classList.add('waiting');
+    new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        svg.classList.remove('waiting');
+        observer.disconnect();
+    }, { threshold: 0.35 }).observe(svg);
+</script>
+
+<style>
+    svg {
+        width: min(100%, 24rem);
+        height: auto;
+        overflow: visible;
+    }
+
+    line {
+        stroke: var(--accent);
+        stroke-opacity: 0.55;
+        stroke-width: 1.5;
+        stroke-dasharray: 1;
+    }
+
+    circle {
+        fill: #fff;
+        filter: drop-shadow(0 0 8px var(--accent));
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    .betelgeuse {
+        fill: #ffb27a;
+    }
+
+    .rigel {
+        fill: #bcd4ff;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        line {
+            transition: stroke-dashoffset 0.5s calc(var(--i) * 0.16s + 0.3s) ease-in-out;
+        }
+
+        circle {
+            transition: transform 0.5s calc(var(--i) * 0.08s) cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .waiting line {
+            stroke-dashoffset: 1;
+        }
+
+        .waiting circle {
+            transform: scale(0);
+        }
+    }
+</style>
